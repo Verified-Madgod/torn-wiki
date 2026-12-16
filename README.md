@@ -89,9 +89,3 @@ Search the repository, or open `index.csv`. Its columns are:
 | `saved` | When this copy was made |
 
 File names can't contain characters such as `:` and `/`, so those are written as `-`. Names that start with a dot lose it: `.25 ACP Round` is `25 ACP Round.html`. The index always has the real title.
-
-## About the files
-
-- The text of every page is as it was on the wiki. Only details of the login used to save them were removed.
-- Pictures and styling aren't included. The pages still point to Torn's servers for those, and opening a page in a browser may load them from there.
-- Links inside the pages lead to the wiki's own addresses, so they won't open the copies here.
