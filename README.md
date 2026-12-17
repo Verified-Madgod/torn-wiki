@@ -1,6 +1,6 @@
 # Torn Wiki
 
-A copy of the [Torn City wiki](https://wiki.torn.com): 1,963 pages saved as HTML on 16 December 2026, sorted into folders by topic.
+A copy of the [Torn City wiki](https://wiki.torn.com): 1,963 pages saved on 16 December 2026, sorted into folders by topic. Each page is here as Markdown, and the original HTML is in `_HTML/` in the same folders.
 
 This is an unofficial snapshot. The wiki is written by Torn players and keeps changing, so check the live page when it matters. Each page shows the date it was last edited at the bottom.
 
@@ -8,7 +8,8 @@ This is an unofficial snapshot. The wiki is written by Torn players and keeps ch
 
 ```
 torn-wiki/
-├── index.csv            every page, with its title, folder, address and dates
+├── index.csv            every page, with its title, files, address and dates
+├── _HTML/               the original HTML pages, in the same folders as below
 ├── items/               1,601 pages, one folder per item type
 │   ├── weapons/         primary, secondary, melee, temporary
 │   ├── ammo/
@@ -82,10 +83,22 @@ Search the repository, or open `index.csv`. Its columns are:
 | Column | Meaning |
 |---|---|
 | `page` | The exact title on the wiki |
-| `folder`, `file` | Where it is here |
+| `folder`, `file` | Where its Markdown file is |
+| `html_file` | Where its original HTML file is |
 | `url` | Its address on the live wiki |
 | `categories` | The wiki's own categories for it |
 | `last_edited` | When the wiki says it was last edited |
 | `saved` | When this copy was made |
+| `original_file` | The name the page was downloaded as |
 
-File names can't contain characters such as `:` and `/`, so those are written as `-`. Names that start with a dot lose it: `.25 ACP Round` is `25 ACP Round.html`. The index always has the real title.
+File names can't contain characters such as `:` and `/`, so those are written as `-`. Names that start with a dot lose it: `.25 ACP Round` is `25 ACP Round.md`. The index always has the real title.
+
+## The Markdown files
+
+Each page starts with a block holding its `title`, `url`, `last_edited` and `saved` dates, and where known its `categories`, `item_id` and `image` address. `stub: true` means the wiki marks the page as having very little content. Prices and circulation are from when the page was last built, so treat them as old.
+
+- Info boxes are tables. Merged table cells are repeated in every row they covered, so each row makes sense alone.
+- References are footnotes (`[^1]`).
+- Links between pages point to the local Markdown files. Some wiki links used an old or plural name, such as "Primary" or "Awards"; those go to the page that covers it, matched by name. About 340 links had no match and still hold the wiki's address.
+- Left out on purpose: menus, contents lists, small icons, "create new history" links and the standard "please help expand this article" notices. Larger pictures are plain links, so nothing loads by itself.
+
